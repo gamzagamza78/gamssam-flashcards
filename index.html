@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MINGAMZA">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e">
+<title>MINGAMZA FLASHCARDS</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#eef3f1;--sf:#ffffff;--ink:#17302b;--mut:#5d7570;--ac:#0f766e;--acx:#ffffff;--ln:#d4dfdb;--r1:#c2410c;--r2:#a16207;--r3:#0f766e;--r4:#1d4ed8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a18;--sf:#192623;--ink:#e6f0ed;--mut:#8ea8a2;--ac:#2dd4bf;--acx:#06201c;--ln:#2a3d39;--r1:#fb923c;--r2:#facc15;--r3:#2dd4bf;--r4:#7aa2ff}}
+:root[data-theme="dark"]{--bg:#101a18;--sf:#192623;--ink:#e6f0ed;--mut:#8ea8a2;--ac:#2dd4bf;--acx:#06201c;--ln:#2a3d39;--r1:#fb923c;--r2:#facc15;--r3:#2dd4bf;--r4:#7aa2ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:20px;margin:4px 0 14px}
+.brand{font-weight:800;letter-spacing:.04em;font-size:15px;color:var(--ac);margin:2px 0 12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:28px 20px;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:700;word-break:keep-all;white-space:pre-wrap;cursor:pointer}
+.card .ans{margin-top:18px;padding-top:18px;border-top:1px dashed var(--ln);color:var(--ac);width:100%}
+.hint{color:var(--mut);font-size:14px;font-weight:400;margin-top:14px}
+.stat{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin:10px 0}
+button{font:inherit;border:0;border-radius:12px;padding:14px;cursor:pointer;color:inherit;background:var(--sf);border:1px solid var(--ln)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.big{width:100%;margin-top:12px;background:var(--ac);color:var(--acx);font-weight:700;border-color:var(--ac)}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.rate button{padding:10px 2px;font-weight:700;font-size:15px;line-height:1.3}
+.rate small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.rate .a{color:var(--r1)}.rate .b{color:var(--r2)}.rate .c{color:var(--r3)}.rate .d{color:var(--r4)}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input,textarea,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+details{margin-top:22px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-top:8px}
+.row div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row span{color:var(--mut);font-size:14px}
+.row button{padding:6px 10px;font-size:14px;color:var(--r1)}
+.row button.go{color:var(--ac);font-weight:700}
+.row button.edit{color:var(--ink);font-weight:600}
+.edit-box{background:var(--sf);border:1px solid var(--ac);border-radius:12px;padding:12px 14px;margin-top:8px}
+.edit-box label:first-child{margin-top:0}
+.edit-actions{display:flex;gap:8px;margin-top:12px}
+.edit-actions button{flex:1;padding:10px 12px;font-weight:700}
+.edit-actions button.save{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:14px 4px;color:var(--mut);font-weight:700}
+nav button[aria-current="true"]{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.msg{color:var(--ac);font-size:14px;margin-top:8px;min-height:20px}
+.done{text-align:center;padding:50px 10px}
+.done b{font-size:22px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<button data-t="study">공부</button>
+<button data-t="decks">덱</button>
+<button data-t="add">추가</button>
+<button data-t="list">카드</button>
+</nav>
+<script>
+var KEY="memo-cards-v2",OLD="memo-cards-v1",DAY=86400000,S={decks:[],cards:[]},tab="study",dk="all",ad=null,cur=null,shown=false,msg="",q="",editId=null;
+function uid(){return Date.now()+Math.floor(Math.random()*1e6)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);if(s){S=JSON.parse(s);return}
+var o=localStorage.getItem(OLD);if(o){var i=uid();S={decks:[{id:i,n:"기본"}],cards:JSON.parse(o).map(function(c){c.d=i;return c})};save();return}}catch(e){}
+var id=uid(),n=Date.now();S={decks:[{id:id,n:"예시 덱"}],cards:[{f:"사과를 영어로?",b:"apple"},{f:"대한민국의 수도는?",b:"서울"},{f:"π의 근삿값은?",b:"3.14159"}].map(function(c,i){return{id:n+i,d:id,f:c.f,b:c.b,due:n,iv:0,ease:2.3}})}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function deck(id){return S.decks.filter(function(d){return d.id==id})[0]}
+function cardById(id){return S.cards.filter(function(c){return c.id==id})[0]}
+function dn(id){var d=deck(id);return d?d.n:"-"}
+function inDeck(c){return dk=="all"||c.d==dk}
+function due(id){var n=Date.now();return S.cards.filter(function(c){return(id?c.d==id:inDeck(c))&&c.due<=n}).sort(function(a,b){return a.due-b.due})}
+function add(f,b,d){S.cards.push({id:uid(),d:d,f:f,b:b,due:Date.now(),iv:0,ease:2.3})}
+function bulk(text,d){var n=0;text.split("\n").forEach(function(l){var m=l.match(/^([^\t,]+)[\t,](.+)$/);if(m&&m[1].trim()&&m[2].trim()){add(m[1].trim(),m[2].trim(),d);n++}});return n}
+function sel(id,all,val){var h="<select id='"+id+"'>"+(all?"<option value='all'"+(val=="all"?" selected":"")+">전체 덱</option>":"");S.decks.forEach(function(d){h+="<option value='"+d.id+"'"+(d.id==val?" selected":"")+">"+esc(d.n)+"</option>"});return h+"</select>"}
+function nextIv(c,r){var iv=c.iv;if(r==0)return 0;if(r==1)return Math.max(1,iv*1.2);if(r==2)return iv==0?1:iv*c.ease;return iv==0?4:iv*c.ease*1.3}
+function lab(d){if(d===0)return"1분";if(d<1)return"1일";d=Math.round(d);return d<30?d+"일":Math.round(d/30)+"개월"}
+function rate(r){var c=cur;if(!c)return;var iv=nextIv(c,r);
+if(r==0){c.ease=Math.max(1.3,c.ease-.2);c.due=Date.now()+60000}else{if(r==1)c.ease=Math.max(1.3,c.ease-.1);if(r==3)c.ease+=.1;c.due=Date.now()+iv*DAY}
+c.iv=iv;save();shown=false;cur=null;render()}
+var SK="memo-cards-snap";
+function snaps(){try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}}
+function snap(w){try{var a=snaps(),d=JSON.stringify(S);if(a.length&&a[a.length-1].d===d)return;a.push({t:Date.now(),w:w,d:d});while(a.length>7)a.shift();localStorage.setItem(SK,JSON.stringify(a))}catch(e){}}
+function snapRows(){var a=snaps(),h="";for(var i=a.length-1;i>=0;i--){var n="?";try{n=JSON.parse(a[i].d).cards.length}catch(e){}h+="<div class='row'><div>"+new Date(a[i].t).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" <span>"+a[i].w+" · 카드 "+n+"장</span></div><button class='go' data-sn='"+i+"'>되돌리기</button></div>"}return h||"<p class='hint'>아직 복구점이 없어요. 하루에 한 번, 그리고 삭제 전에 자동으로 만들어져요.</p>"}
+function banner(){var d=Math.floor((Date.now()-(S.lb||S.t0||Date.now()))/DAY);if(d<7||!S.cards.length)return"";return"<div class='row'><div>백업한 지 "+d+"일 지났어요</div><button class='go' data-bk='1'>백업하기</button></div>"}
+function restore(t){try{var a=JSON.parse(t);if(Array.isArray(a)){var i=uid();a={decks:[{id:i,n:"기본"}],cards:a.map(function(c){c.d=i;return c})}}if(!a.decks||!a.cards)throw 0;snap("복원 전");S=a;if(!S.t0)S.t0=Date.now();editId=null;save();msg="복원했어요."}catch(e){msg="형식이 올바르지 않아요."}render()}
+function render(){
+if(dk!="all"&&!deck(dk))dk="all";
+if(editId!==null&&!cardById(editId))editId=null;
+document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-current",b.dataset.t==tab)});
+var h="<div class='brand'>MINGAMZA FLASHCARDS</div>";if(tab=="study"||tab=="decks")h+=banner();
+if(tab=="study"){var d=due();cur=cur&&d.indexOf(cur)>=0?cur:d[0]||null;
+h+="<h1>오늘 공부</h1>"+sel("ds",true,dk)+"<div class='stat'><span>복습할 카드 "+d.length+"장</span><span>이 덱 "+S.cards.filter(inDeck).length+"장</span></div>";
+if(!cur){h+="<div class='done'><b>"+(S.cards.filter(inDeck).length?"오늘 분량 끝!":"카드가 없어요")+"</b><p class='hint'>"+(S.cards.filter(inDeck).length?"다른 덱도 공부해 보세요.":"‘덱’ 탭에서 새 덱을 만들어 보세요.")+"</p></div>"}
+else{h+="<div class='card' id='cd' tabindex='0'>"+esc(cur.f)+(shown?"<div class='ans'>"+esc(cur.b)+"</div>":"<div class='hint'>카드를 눌러 답 보기</div>")+"</div>";
+if(!shown)h+="<button class='big' id='show'>답 보기</button>";
+else h+="<div class='rate'><button class='a' data-r='0'>다시<small>"+lab(nextIv(cur,0))+"</small></button><button class='b' data-r='1'>어려움<small>"+lab(nextIv(cur,1))+"</small></button><button class='c' data-r='2'>좋음<small>"+lab(nextIv(cur,2))+"</small></button><button class='d' data-r='3'>쉬움<small>"+lab(nextIv(cur,3))+"</small></button></div>"}
+}
+if(tab=="decks"){h+="<h1>내 덱</h1><label for='dnm'>새 덱 이름</label><input id='dnm' autocomplete='off' placeholder='예: 영어 단어, 한국사, 수학 공식'><details><summary>카드도 한꺼번에 넣기 (선택)</summary><p class='hint'>한 줄에 카드 한 장. 앞면과 뒷면은 쉼표(,) 또는 탭으로 나눠요.</p><textarea id='dbulk' placeholder='apple, 사과&#10;banana, 바나나'></textarea></details><button class='big' id='mk'>덱 만들기</button><div class='msg'>"+esc(msg)+"</div>";
+S.decks.forEach(function(k){var t=S.cards.filter(function(c){return c.d==k.id}).length;h+="<div class='row'><div><b>"+esc(k.n)+"</b><br><span>카드 "+t+"장 · 복습 "+due(k.id).length+"장</span></div><button class='go' data-go='"+k.id+"'>공부</button><button data-ddel='"+k.id+"'>삭제</button></div>"});
+if(!S.decks.length)h+="<p class='hint'>아직 덱이 없어요. 위에서 첫 덱을 만들어 보세요.</p>"}
+if(tab=="add"){if(!deck(ad))ad=deck(dk)?dk:(S.decks[0]&&S.decks[0].id);
+h+="<h1>카드 추가</h1>";
+if(!S.decks.length)h+="<p class='hint'>먼저 ‘덱’ 탭에서 덱을 만들어 주세요.</p>";
+else h+="<label for='ad'>넣을 덱</label>"+sel("ad",false,ad)+"<label for='f'>앞면 (질문)</label><input id='f' autocomplete='off'><label for='b'>뒷면 (답)</label><input id='b' autocomplete='off'><button class='big' id='addb'>카드 추가</button><div class='msg'>"+esc(msg)+"</div><details><summary>여러 장 한꺼번에 추가</summary><p class='hint'>한 줄에 카드 한 장. 앞면과 뒷면은 쉼표(,) 또는 탭으로 나눠요.</p><textarea id='bulk' placeholder='apple, 사과&#10;banana, 바나나'></textarea><button class='big' id='bulkb'>붙여넣은 카드 추가</button></details>"}
+if(tab=="list"){var s=q.toLowerCase(),L=S.cards.filter(function(c){return inDeck(c)&&(!s||(c.f+c.b).toLowerCase().indexOf(s)>=0)});
+h+="<h1>카드 "+L.length+"장</h1>"+sel("ds",true,dk)+"<input id='q' style='margin-top:8px' placeholder='검색' value='"+esc(q)+"'>";
+if(msg&&editId===null)h+="<div class='msg'>"+esc(msg)+"</div>";
+L.forEach(function(c){
+if(editId==c.id){
+h+="<div class='edit-box'><label for='ed-d'>덱</label>"+sel("ed-d",false,c.d)+"<label for='ed-f'>앞면 (질문)</label><input id='ed-f' autocomplete='off' value='"+esc(c.f)+"'><label for='ed-b'>뒷면 (답)</label><input id='ed-b' autocomplete='off' value='"+esc(c.b)+"'><div class='msg'>"+esc(msg)+"</div><div class='edit-actions'><button class='save' data-save='"+c.id+"'>저장</button><button data-cancel='1'>취소</button></div></div>";
+}else{
+h+="<div class='row'><div>"+esc(c.f)+" <span>→ "+esc(c.b)+"</span></div><button class='edit' data-edit='"+c.id+"'>수정</button><button data-del='"+c.id+"'>삭제</button></div>";
+}
+});
+if(!L.length)h+="<p class='hint'>카드가 없어요.</p>";
+h+="<details"+(msg?" open":"")+"><summary>백업 / 복원</summary><p class='hint'>마지막 백업: "+(S.lb?new Date(S.lb).toLocaleDateString("ko-KR"):"아직 없어요")+"</p><button class='big' id='dl'>백업 파일로 저장</button><label for='fi'>백업 파일 불러오기</label><input type='file' id='fi' accept='.json,application/json,text/plain'><p class='hint'>파일 저장이 안 되면 아래 글을 복사해 메모에 보관하세요. 복원은 글을 붙여넣고 버튼을 누르세요.</p><textarea id='bk'>"+esc(JSON.stringify(S))+"</textarea><button class='big' id='cp'>글 복사</button><button class='big' id='rest'>이 글로 복원</button><div class='msg'>"+esc(msg)+"</div><label>복구점 (실수로 지웠을 때)</label>"+snapRows()+"</details>"}
+document.getElementById("app").innerHTML=h;
+var $=function(i){return document.getElementById(i)};
+if($("cd"))$("cd").onclick=function(){shown=true;render()};
+if($("show"))$("show").onclick=function(){shown=true;render()};
+document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){rate(+b.dataset.r)}});
+if($("ds"))$("ds").onchange=function(){dk=this.value;cur=null;shown=false;editId=null;render()};
+if($("ad"))$("ad").onchange=function(){ad=this.value};
+if($("mk"))$("mk").onclick=function(){var n=$("dnm").value.trim();if(!n){msg="덱 이름을 입력해 주세요.";render();return}
+var id=uid();S.decks.push({id:id,n:n});var c=bulk($("dbulk").value,id);save();msg="‘"+n+"’ 덱을 만들었어요."+(c?" 카드 "+c+"장 추가.":"");render()};
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){dk=b.dataset.go;tab="study";cur=null;shown=false;msg="";render()}});
+document.querySelectorAll("[data-ddel]").forEach(function(b){b.onclick=function(){if(b.dataset.arm){snap("덱 삭제 전");S.decks=S.decks.filter(function(k){return k.id!=b.dataset.ddel});S.cards=S.cards.filter(function(c){return c.d!=b.dataset.ddel});save();render()}else{b.dataset.arm=1;b.textContent="카드도 삭제?"}}});
+if($("addb"))$("addb").onclick=function(){var f=$("f"),b=$("b");
+if(!f.value.trim()||!b.value.trim()){msg="앞면과 뒷면을 모두 입력해 주세요.";render();return}
+add(f.value.trim(),b.value.trim(),ad);save();msg="‘"+dn(ad)+"’에 추가했어요. 총 "+S.cards.filter(function(c){return c.d==ad}).length+"장";render();$("f").focus()};
+if($("bulkb"))$("bulkb").onclick=function(){var n=bulk($("bulk").value,ad);save();msg=n?"‘"+dn(ad)+"’에 "+n+"장 추가했어요.":"읽을 수 있는 줄이 없어요. ‘앞면, 뒷면’ 형식인지 확인해 주세요.";render()};
+document.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){editId=b.dataset.edit;msg="";render();if($("ed-f"))$("ed-f").focus()}});
+if(document.querySelector("[data-cancel]"))document.querySelector("[data-cancel]").onclick=function(){editId=null;msg="";render()};
+document.querySelectorAll("[data-save]").forEach(function(b){b.onclick=function(){var c=cardById(b.dataset.save);if(!c)return;var nf=$("ed-f").value.trim(),nb=$("ed-b").value.trim(),nd=$("ed-d").value;
+if(!nf||!nb){msg="앞면과 뒷면을 모두 입력해 주세요.";render();return}
+snap("카드 수정 전");c.f=nf;c.b=nb;c.d=nd;if(cur&&cur.id==c.id)cur=c;save();editId=null;msg="카드를 수정했어요.";render()}});
+document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(b.dataset.arm){snap("카드 삭제 전");S.cards=S.cards.filter(function(c){return c.id!=b.dataset.del});if(editId==b.dataset.del)editId=null;save();render()}else{b.dataset.arm=1;b.textContent="정말 삭제?"}}});
+if($("q"))$("q").oninput=function(){q=this.value;var p=this.selectionStart;render();var n=$("q");n.focus();n.setSelectionRange(p,p)};
+if($("rest"))$("rest").onclick=function(){restore($("bk").value)};
+if($("fi"))$("fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){restore(r.result)};r.readAsText(f)};
+if($("dl"))$("dl").onclick=function(){S.lb=Date.now();save();try{var u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="flashcards-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();msg="백업 파일을 저장했어요. 다운로드 폴더를 확인하세요."}catch(e){msg="저장이 안 돼요. 아래 글을 복사해 주세요."}render()};
+if($("cp"))$("cp").onclick=function(){var t=$("bk");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(ok){S.lb=Date.now();save()}msg=ok?"복사했어요. 메모에 붙여넣어 보관하세요.":"글을 길게 눌러 직접 복사해 주세요.";render()};
+document.querySelectorAll("[data-sn]").forEach(function(b){b.onclick=function(){var x=snaps()[+b.dataset.sn];if(!x)return;snap("되돌리기 전");S=JSON.parse(x.d);editId=null;save();msg="복구했어요.";render()}});
+document.querySelectorAll("[data-bk]").forEach(function(b){b.onclick=function(){tab="list";msg="";render()}})}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;msg="";shown=false;editId=null;render()}});
+document.addEventListener("keydown",function(e){if(tab!="study"||!cur||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+if(e.key==" "||e.key=="Enter"){e.preventDefault();if(!shown){shown=true;render()}}
+else if(shown&&"1234".indexOf(e.key)>=0&&e.key)rate(+e.key-1)});
+load();if(!S.t0){S.t0=Date.now();save()}var sa=snaps();if(!sa.length||Date.now()-sa[sa.length-1].t>72000000)snap("자동");render();
+</script>
+</body>
+</html>
